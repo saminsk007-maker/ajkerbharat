@@ -1,0 +1,1372 @@
+```html
+<!DOCTYPE html>
+<html lang="bn" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>আজকের ভারত - ২৪/৭ ভারতীয় বাংলা নিউজ পোর্টাল</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#fff7ed',
+                            100: '#ffedd5',
+                            500: '#f97316', /* ভারতীয় তেরঙার গেরুয়া শেড */
+                            600: '#ea580c',
+                            700: '#c2410c',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Hind Siliguri"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts for Bangla Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* কাস্টম স্ক্রলবার এবং ব্রেকিং নিউজ অ্যানিমেশন */
+        .breaking-ticker {
+            animation: ticker 25s linear infinite;
+        }
+        @keyframes ticker {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-100%, 0, 0); }
+        }
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 dark:bg-gray-950 dark:text-gray-100 transition-colors duration-300 min-h-screen flex flex-col">
+
+    <!-- ব্রেকিং নিউজ বার -->
+    <div class="bg-primary-600 text-white text-sm py-2 overflow-hidden relative z-50">
+        <div class="max-w-7xl mx-auto px-4 flex items-center">
+            <span class="bg-black text-xs font-bold px-3 py-1 rounded mr-3 whitespace-nowrap animate-pulse flex items-center gap-1">
+                <span class="h-2 w-2 rounded-full bg-orange-500 inline-block"></span> ব্রেকিং নিউজ:
+            </span>
+            <div class="w-full overflow-hidden whitespace-nowrap relative">
+                <div class="inline-block breaking-ticker hover:[animation-play-state:paused] cursor-pointer text-sm">
+                    <span class="mx-8">🚨 মহাকাশ গবেষণায় ভারতের নতুন ইতিহাস: সফলভাবে সূর্যের কক্ষপথে প্রবেশ করল আদিত্য-এল২ মহাকাশযান।</span>
+                    <span class="mx-8">🏏 আইপিএল ২০২৬-এর রোমাঞ্চকর ফাইনালে শেষ বলে রাজস্থান রয়্যালসকে হারিয়ে চ্যাম্পিয়ন কলকাতা নাইট রাইডার্স।</span>
+                    <span class="mx-8">☀️ আগামী ৭২ ঘণ্টায় পশ্চিমবঙ্গ, Bihar ও ওড়িশা সহ পূর্ব ভারতের রাজ্যগুলোতে তীব্র তাপপ্রবাহের সতর্কতা জারি করল আলিপুর আবহাওয়া দফতর।</span>
+                    <span class="mx-8">📈 ভারতীয় শেয়ার বাজারে রেকর্ড উত্থান, সেনসেক্স প্রথমবারের মতো ঐতিহাসিক ৮৫,০০০ হাজার পয়েন্ট স্পর্শ করল।</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- প্রধান নেভিগেশন বার -->
+    <header class="bg-white dark:bg-gray-900 shadow-sm sticky top-0 z-40 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- লোগো এবং তারিখ -->
+                <div class="flex items-center gap-4">
+                    <div class="flex flex-col">
+                        <a href="#" onclick="filterCategory('all')" class="text-3xl font-extrabold text-primary-600 tracking-tight flex items-center gap-2">
+                            <i class="fa-solid fa-clover text-2xl"></i>
+                            <span>আজকের ভারত</span>
+                        </a>
+                        <span id="current-date" class="text-xs text-gray-500 dark:text-gray-400 font-medium"></span>
+                    </div>
+                </div>
+
+                <!-- সার্চ, অথেনটিকেশন এবং ডার্ক মোড টগল -->
+                <div class="flex items-center gap-3">
+                    <!-- সার্চ বার -->
+                    <div class="relative hidden md:block">
+                        <input type="text" id="search-input" onkeyup="searchNews()" placeholder="খবর খুঁজুন..." 
+                               class="w-48 lg:w-64 pl-10 pr-4 py-2 border rounded-full bg-gray-50 dark:bg-gray-800 dark:border-gray-700 focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all text-sm">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-gray-400"></i>
+                    </div>
+
+                    <!-- বুকমার্ক বাটন -->
+                    <button onclick="toggleBookmarksTab()" class="relative p-2 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors" title="বুকমার্ক করা খবর">
+                        <i class="fa-regular fa-bookmark text-lg"></i>
+                        <span id="bookmark-count" class="absolute -top-1 -right-1 bg-primary-600 text-white text-[10px] w-5 h-5 rounded-full flex items-center justify-center font-bold">0</span>
+                    </button>
+
+                    <!-- রাইটার্স বাটন (সুরক্ষিত) -->
+                    <button onclick="checkAuthAndOpenWriter()" class="p-2 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors flex items-center gap-1" title="সংবাদ পাঠান">
+                        <i class="fa-solid fa-pen-nib text-lg text-primary-600"></i>
+                        <span class="hidden lg:inline text-xs font-semibold">সংবাদ পাঠান</span>
+                    </button>
+
+                    <!-- প্রোফাইল / লগইন ডায়নামিক বাটন -->
+                    <div id="auth-buttons" class="flex items-center">
+                        <!-- জাভাস্ক্রিপ্ট দ্বারা পরিবর্তিত হবে -->
+                    </div>
+
+                    <!-- থিম টগল -->
+                    <button onclick="toggleTheme()" class="p-2 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+                        <i id="theme-icon" class="fa-solid fa-moon text-lg"></i>
+                    </button>
+
+                    <!-- মোবাইল মেনু বাটন -->
+                    <button onclick="toggleMobileMenu()" class="md:hidden p-2 text-gray-600 dark:text-gray-300">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ক্যাটাগরি মেনু (ডেস্কটপ) -->
+        <nav class="border-t border-gray-100 dark:border-gray-800 bg-gray-50/50 dark:bg-gray-900/50 hidden md:block transition-colors duration-300">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="flex items-center gap-1 py-3 text-sm overflow-x-auto scrollbar-none">
+                    <button onclick="filterCategory('all')" class="cat-btn active bg-primary-600 text-white px-4 py-1.5 rounded-full font-medium transition-all duration-200">সব খবর</button>
+                    <button onclick="filterCategory('national')" class="cat-btn text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 px-4 py-1.5 rounded-full font-medium transition-all duration-200">জাতীয়</button>
+                    <button onclick="filterCategory('state')" class="cat-btn text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 px-4 py-1.5 rounded-full font-medium transition-all duration-200">রাজ্য/পশ্চিমবঙ্গ</button>
+                    <button onclick="filterCategory('sports')" class="cat-btn text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 px-4 py-1.5 rounded-full font-medium transition-all duration-200">খেলাধুলা</button>
+                    <button onclick="filterCategory('tech')" class="cat-btn text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 px-4 py-1.5 rounded-full font-medium transition-all duration-200">প্রযুক্তি</button>
+                    <button onclick="filterCategory('entertainment')" class="cat-btn text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 px-4 py-1.5 rounded-full font-medium transition-all duration-200">বিনোদন</button>
+                    <button onclick="filterCategory('business')" class="cat-btn text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 px-4 py-1.5 rounded-full font-medium transition-all duration-200">ব্যবসা-বাণিজ্য</button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- মোবাইল মেনু এবং ক্যাটাগরি (মোবাইল) -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-900 px-4 py-3 flex flex-col gap-2">
+            <div class="relative mb-2">
+                <input type="text" id="search-input-mobile" onkeyup="searchNewsMobile()" placeholder="খবর খুঁজুন..." 
+                       class="w-full pl-10 pr-4 py-2 border rounded-full bg-gray-50 dark:bg-gray-800 dark:border-gray-700 focus:outline-none text-sm">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-gray-400"></i>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+                <button onclick="filterCategory('all'); toggleMobileMenu()" class="cat-btn-mobile active text-center py-2 bg-primary-600 text-white rounded-lg text-sm font-medium">সব খবর</button>
+                <button onclick="filterCategory('national'); toggleMobileMenu()" class="cat-btn-mobile text-center py-2 bg-gray-100 dark:bg-gray-800 rounded-lg text-sm font-medium">জাতীয়</button>
+                <button onclick="filterCategory('state'); toggleMobileMenu()" class="cat-btn-mobile text-center py-2 bg-gray-100 dark:bg-gray-800 rounded-lg text-sm font-medium">রাজ্য</button>
+                <button onclick="filterCategory('sports'); toggleMobileMenu()" class="cat-btn-mobile text-center py-2 bg-gray-100 dark:bg-gray-800 rounded-lg text-sm font-medium">খেলাধুলা</button>
+                <button onclick="filterCategory('tech'); toggleMobileMenu()" class="cat-btn-mobile text-center py-2 bg-gray-100 dark:bg-gray-800 rounded-lg text-sm font-medium">প্রযুক্তি</button>
+                <button onclick="filterCategory('entertainment'); toggleMobileMenu()" class="cat-btn-mobile text-center py-2 bg-gray-100 dark:bg-gray-800 rounded-lg text-sm font-medium">বিনোদন</button>
+                <button onclick="filterCategory('business'); toggleMobileMenu()" class="cat-btn-mobile text-center py-2 bg-gray-100 dark:bg-gray-800 rounded-lg text-sm font-medium">ব্যবসা</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- প্রধান কনটেন্ট এরিয়া -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- বিজ্ঞাপন বা স্বাগতম বার্তা ব্যানার -->
+        <div class="bg-gradient-to-r from-orange-500 via-white to-green-600 text-gray-900 dark:text-white p-6 rounded-2xl mb-8 flex flex-col md:flex-row items-center justify-between gap-4 shadow-md border border-gray-200 dark:border-gray-800">
+            <div>
+                <h2 class="text-xl md:text-2xl font-bold mb-1 text-gray-900 dark:text-white">স্বাগতম "আজকের ভারত" নিউজ পোর্টালে! 🇮🇳</h2>
+                <p class="text-sm text-gray-700 dark:text-gray-200 font-medium">সত্যের সাথে, ওয়েবসাইটে অ্যাকাউন্ট খুলে নিরাপদভাবে সংবাদ পাঠান।</p>
+            </div>
+            <div class="flex gap-4 text-center">
+                <div class="bg-gray-900/10 dark:bg-white/10 px-4 py-2 rounded-xl backdrop-blur-md">
+                    <span id="temp-display" class="block font-bold text-lg text-orange-600 dark:text-orange-400">৩২° সে.</span>
+                    <span class="text-xs text-gray-700 dark:text-gray-300">কলকাতা, আর্দ্র</span>
+                </div>
+                <div class="bg-gray-900/10 dark:bg-white/10 px-4 py-2 rounded-xl backdrop-blur-md">
+                    <span id="visitors-display" class="block font-bold text-lg text-green-700 dark:text-green-400">৫.২ লাখ</span>
+                    <span class="text-xs text-gray-700 dark:text-gray-300">আজকের পাঠক</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- হিরো সেকশন (ফিচার্ড আর্টিকেল) -->
+        <section id="hero-section" class="mb-12">
+            <!-- ফিচার্ড সংবাদের কন্টেইনার ডায়নামিকভাবে আসবে -->
+        </section>
+
+        <!-- অন্যান্য খবর এবং সাইডবার লেআউট -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- প্রধান সংবাদের গ্রিড (বাম পাশে) -->
+            <div class="lg:col-span-2">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 id="category-title" class="text-2xl font-bold border-l-4 border-primary-600 pl-3">সর্বশেষ খবর সমূহ</h3>
+                    <div class="flex items-center gap-2">
+                        <span class="text-sm text-gray-500">ভিউ মোড:</span>
+                        <button onclick="setView('grid')" id="btn-view-grid" class="p-1.5 rounded bg-gray-200 dark:bg-gray-800 text-primary-600"><i class="fa-solid fa-grip-vertical"></i></button>
+                        <button onclick="setView('list')" id="btn-view-list" class="p-1.5 rounded hover:bg-gray-200 dark:hover:bg-gray-800 text-gray-500"><i class="fa-solid fa-list"></i></button>
+                    </div>
+                </div>
+                
+                <div id="news-container" class="grid grid-cols-1 md:grid-cols-2 gap-6 transition-all duration-300">
+                    <!-- সংবাদ কার্ডগুলো জাভাস্ক্রিপ্ট দ্বারা ডাইনামিকালি লোড হবে -->
+                </div>
+            </div>
+
+            <!-- সাইডবার (ডান পাশে) -->
+            <aside class="space-y-8">
+                <!-- সর্বাধিক পঠিত খবর -->
+                <div class="bg-white dark:bg-gray-900 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-800">
+                    <h4 class="text-lg font-bold border-l-4 border-primary-600 pl-3 mb-4 flex items-center justify-between">
+                        <span>জনপ্রিয় সংবাদ</span>
+                        <i class="fa-solid fa-fire text-orange-500"></i>
+                    </h4>
+                    <div id="popular-news-list" class="space-y-4">
+                        <!-- পপুলার নিউজের লিস্ট ডাইনামিক ভাবে আসবে -->
+                    </div>
+                </div>
+
+                <!-- মতামত জরিপ / পোল -->
+                <div class="bg-white dark:bg-gray-900 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-800">
+                    <h4 class="text-lg font-bold border-l-4 border-primary-600 pl-3 mb-4">মতামত জরিপ</h4>
+                    <p class="text-sm text-gray-600 dark:text-gray-300 mb-4">আপনি কি মনে করেন বন্দে ভারত এবং নতুন বুলেট ট্রেন প্রকল্প ভারতের গণপরিবহন ব্যবস্থাকে সম্পূর্ণ বদলে দিচ্ছে?</p>
+                    <div class="space-y-3">
+                        <button onclick="votePoll('yes')" class="w-full text-left p-3 border rounded-xl dark:border-gray-700 hover:bg-primary-50 dark:hover:bg-gray-800 flex justify-between items-center transition-all group">
+                            <span class="text-sm font-semibold">হ্যাঁ, এটি এক নতুন ও উন্নত ভারতের পরিচয়</span>
+                            <span id="poll-yes-percent" class="text-xs bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded group-hover:bg-primary-500 group-hover:text-white">৭৮%</span>
+                        </button>
+                        <button onclick="votePoll('no')" class="w-full text-left p-3 border rounded-xl dark:border-gray-700 hover:bg-primary-50 dark:hover:bg-gray-800 flex justify-between items-center transition-all group">
+                            <span class="text-sm font-semibold">না, সাধারণ ট্রেনের মান বাড়ানো বেশি জরুরি</span>
+                            <span id="poll-no-percent" class="text-xs bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded group-hover:bg-primary-500 group-hover:text-white">১৭%</span>
+                        </button>
+                        <button onclick="votePoll('no-opinion')" class="w-full text-left p-3 border rounded-xl dark:border-gray-700 hover:bg-primary-50 dark:hover:bg-gray-800 flex justify-between items-center transition-all group">
+                            <span class="text-sm font-semibold">মন্তব্য নেই</span>
+                            <span id="poll-neutral-percent" class="text-xs bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded group-hover:bg-primary-500 group-hover:text-white">৫%</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- নিউজলেটার সাবস্ক্রিপশন -->
+                <div class="bg-gradient-to-br from-gray-900 to-gray-800 text-white rounded-2xl p-6 shadow-md">
+                    <h4 class="text-lg font-bold mb-2">প্রতিদিনের খবর ইনবক্সে পান</h4>
+                    <p class="text-xs text-gray-300 mb-4">আমাদের নিউজলেটারে সাবস্ক্রাইব করুন এবং ভারতীয় খবরের সাথে সবসময় আপডেটেড থাকুন।</p>
+                    <form onsubmit="subscribeNewsletter(event)" class="space-y-2">
+                        <input type="email" id="newsletter-email" placeholder="আপনার ইমেইল ঠিকানা" required 
+                               class="w-full px-4 py-2 text-sm bg-gray-800 border border-gray-700 rounded-lg text-white focus:outline-none focus:border-primary-500">
+                        <button type="submit" class="w-full py-2 bg-primary-600 hover:bg-primary-700 text-white rounded-lg text-sm font-semibold transition-colors">সাবস্ক্রাইব করুন</button>
+                    </form>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- ফুটার সেকশন -->
+    <footer class="bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800 mt-16 py-12 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h4 class="text-xl font-bold text-primary-600 mb-4">আজকের ভারত</h4>
+                    <p class="text-sm text-gray-500 dark:text-gray-400 mb-4 leading-relaxed">
+                        একটি নির্ভরযোগ্য এবং গতিশীল অনলাইন ভারতীয় বাংলা নিউজ পোর্টাল। আমরা ভারত তথা সমগ্র বিশ্বের গুরুত্বপূর্ণ এবং সত্য খবর মানুষের কাছে নিরপেক্ষভাবে পৌঁছে দিতে প্রতিশ্রুতিবদ্ধ।
+                    </p>
+                </div>
+                <div>
+                    <h5 class="text-sm font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300 mb-4">গুরুত্বপূর্ণ লিংক</h5>
+                    <ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400">
+                        <li><a href="#" class="hover:text-primary-600">আমাদের সম্পর্কে</a></li>
+                        <li><a href="#" class="hover:text-primary-600">বিজ্ঞাপনের মূল্য তালিকা</a></li>
+                        <li><a href="#" class="hover:text-primary-600">যোগাযোগের মাধ্যম</a></li>
+                        <li><a href="#" class="hover:text-primary-600">গোপনীয়তা নীতি</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-sm font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300 mb-4">ক্যাটাগরিসমূহ</h5>
+                    <ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400">
+                        <li><a href="#" onclick="filterCategory('national')" class="hover:text-primary-600">জাতীয়</a></li>
+                        <li><a href="#" onclick="filterCategory('state')" class="hover:text-primary-600">রাজ্য/পশ্চিমবঙ্গ</a></li>
+                        <li><a href="#" onclick="filterCategory('sports')" class="hover:text-primary-600">খেলাধুলা</a></li>
+                        <li><a href="#" onclick="filterCategory('tech')" class="hover:text-primary-600">প্রযুক্তি</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-sm font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300 mb-4">সামাজিক যোগাযোগ মাধ্যম</h5>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-blue-100 text-blue-600 dark:bg-gray-800 dark:text-blue-400 flex items-center justify-center hover:scale-110 transition-transform"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-sky-100 text-sky-600 dark:bg-gray-800 dark:text-sky-400 flex items-center justify-center hover:scale-110 transition-transform"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-red-100 text-red-600 dark:bg-gray-800 dark:text-red-400 flex items-center justify-center hover:scale-110 transition-transform"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-indigo-100 text-indigo-600 dark:bg-gray-800 dark:text-indigo-400 flex items-center justify-center hover:scale-110 transition-transform"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-100 dark:border-gray-800 pt-8 text-center text-sm text-gray-500 dark:text-gray-400">
+                <p>© ২০২৬ আজকের ভারত। সর্বস্বত্ব সংরক্ষিত।</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- সুরক্ষিত লগইন ও সাইন-আপ মোডাল -->
+    <div id="auth-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white dark:bg-gray-900 rounded-2xl max-w-md w-full p-6 shadow-2xl transition-all scale-95 opacity-0 duration-300" id="auth-modal-content">
+            <div class="flex justify-between items-center mb-6">
+                <h4 id="auth-modal-title" class="text-xl font-bold flex items-center gap-2 text-primary-600">
+                    <i class="fa-solid fa-user-shield"></i> সদস্য লগইন
+                </h4>
+                <button onclick="toggleModal('auth-modal', false)" class="text-gray-500 hover:text-gray-800 dark:hover:text-white">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- সেশন সতর্কবার্তা (যদি রাইটিং ট্রাই করে আসে) -->
+            <div id="auth-warning" class="hidden bg-orange-50 border-l-4 border-orange-500 p-3 mb-4 text-xs text-orange-700 rounded-r-lg font-medium">
+                ⚠️ সংবাদ আপলোড করতে প্রথমে অ্যাকাউন্ট লগইন বা রেজিস্টার করুন।
+            </div>
+
+            <!-- লগইন ফর্ম -->
+            <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider mb-1 text-gray-600 dark:text-gray-400">ইমেল আইডি</label>
+                    <div class="relative">
+                        <input type="email" id="login-email" required placeholder="example@gmail.com" 
+                               class="w-full pl-10 pr-4 py-2 border rounded-xl bg-gray-50 dark:bg-gray-800 dark:border-gray-700 focus:outline-none focus:ring-2 focus:ring-primary-500 text-sm">
+                        <i class="fa-solid fa-envelope absolute left-3.5 top-3.5 text-gray-400 text-xs"></i>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider mb-1 text-gray-600 dark:text-gray-400">পাসওয়ার্ড</label>
+                    <div class="relative">
+                        <input type="password" id="login-password" required placeholder="••••••••" 
+                               class="w-full pl-10 pr-4 py-2 border rounded-xl bg-gray-50 dark:bg-gray-800 dark:border-gray-700 focus:outline-none focus:ring-2 focus:ring-primary-500 text-sm">
+                        <i class="fa-solid fa-key absolute left-3.5 top-3.5 text-gray-400 text-xs"></i>
+                    </div>
+                </div>
+                <button type="submit" class="w-full py-2.5 bg-primary-600 hover:bg-primary-700 text-white rounded-xl font-bold transition-colors text-sm shadow">নিরাপদ লগইন</button>
+                <p class="text-xs text-center text-gray-500 mt-4">
+                    নতুন অ্যাকাউন্ট নেই? <a href="#" onclick="toggleAuthMode('signup')" class="text-primary-600 hover:underline font-bold">এখানে সাইন-আপ করুন</a>
+                </p>
+            </form>
+
+            <!-- সাইন-আপ ফর্ম (নতুন অ্যাকাউন্ট) -->
+            <form id="signup-form" onsubmit="handleSignup(event)" class="space-y-4 hidden">
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider mb-1 text-gray-600 dark:text-gray-400">পূর্ণ নাম</label>
+                    <div class="relative">
+                        <input type="text" id="signup-name" required placeholder="আপনার নাম লিখুন" 
+                               class="w-full pl-10 pr-4 py-2 border rounded-xl bg-gray-50 dark:bg-gray-800 dark:border-gray-700 focus:outline-none focus:ring-2 focus:ring-primary-500 text-sm">
+                        <i class="fa-solid fa-user absolute left-3.5 top-3.5 text-gray-400 text-xs"></i>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider mb-1 text-gray-600 dark:text-gray-400">ইমেল আইডি</label>
+                    <div class="relative">
+                        <input type="email" id="signup-email" required placeholder="example@gmail.com" 
+                               class="w-full pl-10 pr-4 py-2 border rounded-xl bg-gray-50 dark:bg-gray-800 dark:border-gray-700 focus:outline-none focus:ring-2 focus:ring-primary-500 text-sm">
+                        <i class="fa-solid fa-envelope absolute left-3.5 top-3.5 text-gray-400 text-xs"></i>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider mb-1 text-gray-600 dark:text-gray-400">ফোন নাম্বার (ভারত)</label>
+                    <div class="relative flex">
+                        <span class="inline-flex items-center px-3 rounded-l-xl border border-r-0 border-gray-300 bg-gray-100 text-gray-500 dark:bg-gray-800 dark:border-gray-700 text-xs font-bold">
+                            +91
+                        </span>
+                        <input type="tel" id="signup-phone" required pattern="[6789][0-9]{9}" placeholder="9876543210" 
+                               class="w-full pr-4 pl-3 py-2 border rounded-r-xl bg-gray-50 dark:bg-gray-800 dark:border-gray-700 focus:outline-none focus:ring-2 focus:ring-primary-500 text-sm">
+                    </div>
+                    <p class="text-[10px] text-gray-400 mt-1">দয়া করে বৈধ ১০ সংখ্যার মোবাইল নম্বর দিন।</p>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider mb-1 text-gray-600 dark:text-gray-400">পাসওয়ার্ড তৈরি করুন</label>
+                    <div class="relative">
+                        <input type="password" id="signup-password" required minlength="6" placeholder="ন্যূনতম ৬ অক্ষরের দিন" 
+                               class="w-full pl-10 pr-4 py-2 border rounded-xl bg-gray-50 dark:bg-gray-800 dark:border-gray-700 focus:outline-none focus:ring-2 focus:ring-primary-500 text-sm">
+                        <i class="fa-solid fa-key absolute left-3.5 top-3.5 text-gray-400 text-xs"></i>
+                    </div>
+                </div>
+                <button type="submit" class="w-full py-2.5 bg-green-600 hover:bg-green-700 text-white rounded-xl font-bold transition-colors text-sm shadow">নিরাপদ রেজিস্ট্রেশন</button>
+                <p class="text-xs text-center text-gray-500 mt-4">
+                    ইতিমধ্যেই অ্যাকাউন্ট আছে? <a href="#" onclick="toggleAuthMode('login')" class="text-primary-600 hover:underline font-bold">এখানে লগইন করুন</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- প্রোফাইল ভিউ মোডাল -->
+    <div id="profile-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white dark:bg-gray-900 rounded-2xl max-w-md w-full p-6 shadow-2xl">
+            <div class="flex justify-between items-center mb-6 border-b border-gray-100 dark:border-gray-800 pb-3">
+                <h4 class="text-lg font-bold flex items-center gap-2 text-primary-600">
+                    <i class="fa-solid fa-id-card"></i> আমার প্রোফাইল
+                </h4>
+                <button onclick="toggleModal('profile-modal', false)" class="text-gray-500 hover:text-gray-800 dark:hover:text-white">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="space-y-4 text-center">
+                <div class="w-20 h-20 bg-primary-100 dark:bg-gray-800 rounded-full flex items-center justify-center mx-auto text-primary-600 text-3xl font-bold">
+                    <i class="fa-solid fa-user-tie"></i>
+                </div>
+                <div>
+                    <h3 id="profile-name" class="text-xl font-extrabold text-gray-900 dark:text-white">নাম</h3>
+                    <p class="text-xs text-green-600 dark:text-green-400 font-semibold flex items-center justify-center gap-1 mt-1">
+                        <i class="fa-solid fa-circle-check"></i> ভেরিফাইড ভারতীয় রিপোর্টার
+                    </p>
+                </div>
+                <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-2xl text-left space-y-2 text-sm">
+                    <div class="flex justify-between">
+                        <span class="text-gray-500">ইমেল আইডি:</span>
+                        <span id="profile-email" class="font-semibold"></span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-500">ফোন নাম্বার:</span>
+                        <span id="profile-phone" class="font-semibold"></span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-500">অ্যাকাউন্ট স্ট্যাটাস:</span>
+                        <span class="font-bold text-green-600">সুরক্ষিত (Active)</span>
+                    </div>
+                </div>
+                <button onclick="handleLogout()" class="w-full py-2.5 bg-red-100 text-red-600 hover:bg-red-200 dark:bg-red-950/40 dark:text-red-400 dark:hover:bg-red-950 rounded-xl font-bold transition-all text-sm">
+                    নিরাপদ লগআউট করুন
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- খবর পড়ার ফুল-ভিউ রিডার মোডাল -->
+    <div id="reader-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white dark:bg-gray-900 rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl transition-all duration-300 scale-95 opacity-0 duration-300" id="reader-content">
+            <!-- মোডালের কন্টেন্ট ডায়নামিকভাবে এখানে ইনজেক্ট হবে -->
+        </div>
+    </div>
+
+    <!-- বুকমার্ক লিস্ট সাইড ড্রয়ার -->
+    <div id="bookmark-drawer" class="fixed inset-y-0 right-0 max-w-sm w-full bg-white dark:bg-gray-900 shadow-2xl z-50 transform translate-x-full transition-transform duration-300 border-l border-gray-200 dark:border-gray-800 flex flex-col">
+        <div class="p-6 border-b border-gray-100 dark:border-gray-800 flex items-center justify-between">
+            <h4 class="text-lg font-bold flex items-center gap-2"><i class="fa-solid fa-bookmark text-primary-600"></i> বুকমার্ক করা খবর</h4>
+            <button onclick="toggleBookmarksTab()" class="text-gray-500 hover:text-gray-800 dark:hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+        </div>
+        <div id="bookmark-items-container" class="p-6 overflow-y-auto flex-grow space-y-4">
+            <!-- বুকমার্কের খবরাখবর ডাইনামিকভাবে আসবে -->
+        </div>
+    </div>
+
+    <!-- রাইটার্স ডেস্ক (সংবাদ জমা দেওয়ার মোডাল - সুরক্ষিত) -->
+    <div id="writer-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white dark:bg-gray-900 rounded-2xl max-w-xl w-full p-6 shadow-2xl">
+            <div class="flex justify-between items-center mb-6">
+                <h4 class="text-xl font-bold flex items-center gap-2 text-primary-600"><i class="fa-solid fa-pen-nib"></i> আপনিও হোন ভারতের সংবাদদাতা!</h4>
+                <button onclick="toggleModal('writer-modal', false)" class="text-gray-500 hover:text-gray-800 dark:hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form onsubmit="submitNews(event)" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-semibold mb-1">খবরের শিরোনাম <span class="text-red-500">*</span></label>
+                    <input type="text" id="news-title-input" required placeholder="আকর্ষণীয় শিরোনাম লিখুন..." 
+                           class="w-full px-4 py-2 border rounded-xl bg-gray-50 dark:bg-gray-800 dark:border-gray-700 focus:outline-none focus:ring-2 focus:ring-primary-500">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">ক্যাটাগরি <span class="text-red-500">*</span></label>
+                        <select id="news-cat-input" required class="w-full px-4 py-2 border rounded-xl bg-gray-50 dark:bg-gray-800 dark:border-gray-700 focus:outline-none">
+                            <option value="national">জাতীয়</option>
+                            <option value="state">রাজ্য/পশ্চিমবঙ্গ</option>
+                            <option value="sports">খেলাধুলা</option>
+                            <option value="tech">প্রযুক্তি</option>
+                            <option value="entertainment">বিনোদন</option>
+                            <option value="business">ব্যবসা-বাণিজ্য</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">পড়ার সময় (মিনিট)</label>
+                        <input type="number" id="news-time-input" min="1" max="10" placeholder="৩" 
+                               class="w-full px-4 py-2 border rounded-xl bg-gray-50 dark:bg-gray-800 dark:border-gray-700 focus:outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold mb-1">ছবির লিংক (প্রয়োজনে)</label>
+                    <input type="url" id="news-img-input" placeholder="https://example.com/image.jpg" 
+                           class="w-full px-4 py-2 border rounded-xl bg-gray-50 dark:bg-gray-800 dark:border-gray-700 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold mb-1">খবরের বিস্তারিত বিবরণ <span class="text-red-500">*</span></label>
+                    <textarea id="news-content-input" required rows="5" placeholder="সম্পূর্ণ খবরটি বিস্তারিত লিখুন..." 
+                              class="w-full px-4 py-2 border rounded-xl bg-gray-50 dark:bg-gray-800 dark:border-gray-700 focus:outline-none focus:ring-2 focus:ring-primary-500"></textarea>
+                </div>
+                <button type="submit" class="w-full py-3 bg-primary-600 hover:bg-primary-700 text-white rounded-xl font-bold transition-colors">সংবাদ জমা দিন (প্রকাশ করুন)</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- কাস্টম নোটিফিকেশন টোস্ট -->
+    <div id="toast" class="fixed bottom-5 left-5 bg-gray-900 text-white px-5 py-3 rounded-xl shadow-lg z-50 flex items-center gap-3 transform translate-y-20 opacity-0 transition-all duration-300">
+        <i class="fa-solid fa-circle-check text-green-500 text-lg" id="toast-icon"></i>
+        <span id="toast-message" class="text-sm font-medium">কাজটি সফল হয়েছে!</span>
+    </div>
+
+    <!-- জাভাস্ক্রিপ্ট কোড -->
+    <script>
+        // ভারতীয় সংবাদ ডাইনামিক ডেটাবেস
+        let articles = [
+            {
+                id: 1,
+                title: "মহাকাশ গবেষণায় ভারতের নতুন ইতিহাস: আদিত্য-এল২ মিশনের সফল উৎক্ষেপণ",
+                excerpt: "শ্রীহরিকোটার সতীশ ধাওয়ান মহাকাশ কেন্দ্র থেকে ইসরো (ISRO) সফলভাবে আদিত্য-এল২ মিশনের উৎক্ষেপণ সম্পন্ন করেছে। সূর্যের গোপন রহস্য উন্মোচনে ভারতের...",
+                content: "ভারতীয় মহাকাশ গবেষণা সংস্থা (ISRO) আজ এক অনন্য কীর্তি স্থাপন করল। সফলভাবে শ্রীহরিকোটা থেকে রওনা হল আদিত্য-এল২ মহাকাশযান। পূর্বের সফল আদিত্য-এল১ অভিযানের পর এই সংস্করণটিকে আরও শক্তিশালী পেলোড এবং আধুনিক সেন্সর দ্বারা সাজানো হয়েছে। এই অভিযানের মূল লক্ষ্য সূর্যের নিকটবর্তী চৌম্বক ক্ষেত্র এবং করোনাল হিট ট্রান্সফারের রহস্য উন্মোচন করা। ইসরোর চেয়ারম্যান বলেন, 'আমাদের বিজ্ঞানীরা অক্লান্ত পরিশ্রমের পর এটি সফল করেছেন। আদিত্য-এল২ আগামী ৫ বছর ধরে সূর্যের উপর নজরদারি চালাবে।' পুরো বিশ্বের নজর এখন ভারতের এই দূরदर्शी পদক্ষেপের দিকে।",
+                category: "tech",
+                image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=600&auto=format&fit=crop",
+                date: "৫ জুন, ২০২৬",
+                author: "বিজ্ঞান প্রতিনিধি, দিল্লি",
+                views: 2450,
+                likes: 195,
+                comments: [
+                    { name: "শুভম দত্ত", text: "ইসরোর বিজ্ঞানীদের কুর্নিশ জানাই। গর্বিত ভারতীয়!" },
+                    { name: "প্রিয়া সেনগুপ্ত", text: "মহাকাশ গবেষণায় ভারত দিন দিন শ্রেষ্ঠত্বের দিকে এগিয়ে যাচ্ছে।" }
+                ],
+                isFeatured: true
+            },
+            {
+                id: 2,
+                title: "আইপিএল ২০২৬: রুদ্ধশ্বাস ফাইনালে শেষ বলে জয় ছিনিয়ে নিল কলকাতা নাইট রাইডার্স",
+                excerpt: "ইডেন গার্ডেন্সে রাজস্থান রয়্যালসকে হারাল কেকেআর। শ্বাসরুদ্ধকর ম্যাচের শেষ বলে বাউন্ডারি মেরে কেকেআরকে ট্রফি এনে দিলেন রিঙ্কু সিং...",
+                content: "আইপিএল ২০২৬-এর মেগা ফাইনালে এক রুদ্ধশ্বাস ম্যাচ উপভোগ করল ক্রিকেট বিশ্ব। কলকাতার ইডেন গার্ডেন্সে রাজস্থান রয়্যালসের বিরুদ্ধে জয়ের জন্য শেষ ওভারে দরকার ছিল ১৭ রান। ক্রিজে অবিচল রিঙ্কু সিং পরপর দুটি ছক্কা ও শেষ বলে দুর্দান্ত চার মেরে কলকাতাকে তৃতীয়বারের মতো চ্যাম্পিয়নের শিরোপা এনে দিলেন। এই জয়ের পর পুরো কোলকাতা শহর জুড়ে শুরু হয়েছে বিজয় উৎসব। নাইট রাইডার্সের অধিনায়ক বলেন, 'এটি অবিশ্বাস্য অনুভূতি। দলের প্রতিটি খেলোয়াড় শেষ মুহূর্ত পর্যন্ত আশা ছাড়েনি।' ক্রিকেটপ্রেমীদের জন্য এই ম্যাচটি দীর্ঘকাল ধরে স্মরণীয় হয়ে থাকবে।",
+                category: "sports",
+                image: "https://images.unsplash.com/photo-1540747737956-378724044602?q=80&w=600&auto=format&fit=crop",
+                date: "৫ জুন, ২০২৬",
+                author: "ক্রীড়া প্রতিনিধি, কলকাতা",
+                views: 5210,
+                likes: 840,
+                comments: [
+                    { name: "অনির্বাণ", text: "করব লড়ব জিতব রে! কেকেআর জিন্দাবাদ!" }
+                ],
+                isFeatured: false
+            },
+            {
+                id: 3,
+                title: "হাওড়া-নতুন দিল্লি রুটে নতুন বন্দে ভারত স্লিপার ট্রেন চালু",
+                excerpt: "দীর্ঘযাত্রার জন্য প্রস্তুত বন্দে ভারত স্লিপার কোচ! সম্পূর্ণ দেশীয় প্রযুক্তিতে তৈরি বিলাসবহুল এই ট্রেনটির গতি হবে সর্বোচ্চ ঘণ্টায় ১৬০ কিলোমিটার...",
+                content: "ভারতীয় রেলের এক নতুন বিপ্লব। হাওড়া এবং নতুন দিল্লির মধ্যে প্রথম হাই-স্পিড বন্দে ভারত স্লিপার কোচের উদ্বোধন করলেন রেলমন্ত্রী। এটি সম্পূর্ণ বাতানুকূল এবং আন্তর্জাতিক মানের আরামদায়ক শয্যাবিশিষ্ট। এতে করে ট্রেন যাত্রায় সাধারণ রেলযাত্রীদের দীর্ঘদিনের কষ্ট দূর হবে। সম্পূর্ণ ঝাঁকুনিহীন যাত্রা নিশ্চিত করার পাশাপাশি এই ট্রেনে রয়েছে বিশেষ এআই সুরক্ষা কবচ সিস্টেম। ফলে দুর্ঘটনা এড়ানো অনেক সহজ হবে। উদ্বোধনের পর যাত্রীরা জানান, 'এটি বিমানে যাতায়াতের মতোই আরামদায়ক এবং দারুণ অনুভূতি দিচ্ছে।'",
+                category: "state",
+                image: "https://images.unsplash.com/photo-1474487548417-781cb71495f3?q=80&w=600&auto=format&fit=crop",
+                date: "৪ জুন, ২০২৬",
+                author: "স্টাফ রিপোর্টার, কলকাতা",
+                views: 3105,
+                likes: 245,
+                comments: [],
+                isFeatured: false
+            },
+            {
+                id: 4,
+                title: "বিশ্ব পরিবেশ সম্মেলনে ভারতের ঐতিহাসিক জলবায়ু নীতি প্রশংসিত",
+                excerpt: "২০৩০ সালের মধ্যে ভারতের ৫০% বিদ্যুৎ নবীকরণযোগ্য শক্তি থেকে উৎপাদনের লক্ষ্যমাত্রাকে সাধুবাদ জানাল জাতিসংঘ ও বিশ্বমঞ্চ...",
+                content: "জাতিসংঘের পরিবেশ সম্মেলনে ভারতের পরিবেশ ও জলবায়ু মন্ত্রকের পেশ করা নতুন মাস্টারপ্ল্যান প্রশংসিত হয়েছে। সৌরশক্তি, বায়ুশক্তি এবং গ্রিন হাইড্রোজেন প্রকল্পে ভারতের বিপুল বিনিয়োগের প্রশংসা করে অন্যান্য উন্নত দেশগুলোকেও তা অনুসরণ করার বার্তা দেওয়া হয়েছে। আন্তর্জাতিক পরিবেশবিদরা একাত্মতা প্রকাশ করে বলেন, ভারতের উদ্যোগ বিশ্ব উষ্ণায়ন হ্রাসে এক কার্যকরী চালিকাশক্তি হিসেবে কাজ করবে। ২০৭০ সালের মধ্যে নেট জিরো কার্বন নির্গমনের লক্ষ্যমাত্রায় ভারত সঠিক পথে রয়েছে বলে জানানো হয়।",
+                category: "national",
+                image: "https://images.unsplash.com/photo-1531297484001-80022131f5a1?q=80&w=600&auto=format&fit=crop",
+                date: "৪ জুন, ২০২৬",
+                author: "নয়াদিল্লি ব্যুরো",
+                views: 1890,
+                likes: 120,
+                comments: [],
+                isFeatured: false
+            },
+            {
+                id: 5,
+                title: "জাতীয় চলচ্চিত্র পুরস্কার ২০২৬: সেরা সিনেমার সম্মান পেল 'মাটি', সেরা অভিনেতা দেব",
+                excerpt: "ভারতীয় সিনেমার বড় অর্জন! ভারতের অন্যতম মর্যাদাপূর্ণ চলচ্চিত্রের অ্যাওয়ার্ড অনুষ্ঠানে বাংলা সিনেমা 'মাটি'র সেরা স্থান দখল এবং সেরা অভিনয়ে...",
+                content: "নয়াদিল্লিতে বিজ্ঞান ভবনে ঘোষিত হল ৭২তম জাতীয় চলচ্চিত্র পুরস্কার। এবার বাংলা সিনেমা 'মাটি' সেরা আঞ্চলিক ও ফিচার ফিল্ম হিসেবে জাতীয় পুরস্কার অর্জন করেছে। ভারতীয় চলচ্চিত্রে অসাধারণ অভিনয়ের জন্য অভিনেতা দেবকে 'সেরা অভিনেতা'র পুরস্কারে ভূষিত করা হয়েছে। সিনেমার পরিচালক বলেন, 'এটি আমাদের কঠিন পরিশ্রমের ফসল। দর্শকের ভালোবাসাই আমাদের এগিয়ে নিয়ে राजांनी এগিয়ে নিয়ে গিয়েছে।' পুরস্কার প্রাপ্তির পর বাংলা সিনেমা মহলে খুশির হাওয়া বইছে।",
+                category: "entertainment",
+                image: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=600&auto=format&fit=crop",
+                date: "৩ জুন, ২০২৬",
+                author: "বিনোদন ডেস্ক",
+                views: 2900,
+                likes: 412,
+                comments: [
+                    { name: "রিম্পা সাহা", text: "দেব দাকে অনেক অনেক অভিনন্দন! বাংলা সিনেমার জয় হোক।" }
+                ],
+                isFeatured: false
+            },
+            {
+                id: 6,
+                title: "ভারতীয় রিজার্ভ ব্যাংকের নতুন রেপো রেট ঘোষণা, মধ্যবিত্তের গৃহঋণে স্বস্তির ইঙ্গিত",
+                excerpt: "আরবিআই (RBI) এর দ্বিমাসিক আর্থিক নীতিতে সুদের হার অপরিবর্তিত রাখল কেন্দ্রীয় ব্যাংক। এর ফলে ব্যাঙ্ক ঋণের কিস্তির বোঝা বাড়ার কোনো আশঙ্কা নেই...",
+                content: "ভারতীয় রিজার্ভ ব্যাংকের গভর্নর শক্তি কান্ত দাসের নেতৃত্বে মনিটারি পলিসি কমিটির বৈঠকে রেপো রেট অপরিবর্তিত রাখার সিদ্ধান্ত নেওয়া হয়েছে। বর্তমানের ৬.৫ শতাংশ হার বজায় রাখা হয়েছে। এর ফলে হোম লোন বা কার লোনের কিস্তি (EMI) বৃদ্ধির আশঙ্কা নেই, যা মধ্যবিত্ত চাকুরীজীবী শ্রেণির মানুষের জন্য এক বড় স্বস্তি। আরবিআই গভর্নর জানান, দেশের খুচরো মুদ্রাস্ফীতি নিয়ন্ত্রণে রয়েছে এবং ভারতের জাতীয় অর্থনৈতিক বৃদ্ধির হার সন্তোষজনক পথে এগোচ্ছে।",
+                category: "business",
+                image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=600&auto=format&fit=crop",
+                date: "২ জুন, ২০২৬",
+                author: "আর্থিক প্রতিবেদক, মুম্বই",
+                views: 1650,
+                likes: 98,
+                comments: [],
+                isFeatured: false
+            }
+        ];
+
+        // নিরাপত্তা এবং অথেনটিকেশন স্টেট
+        let currentUser = JSON.parse(localStorage.getItem('currentUser')) || null;
+        let users = JSON.parse(localStorage.getItem('registered_users')) || [];
+
+        let activeCategory = 'all';
+        let currentView = 'grid'; 
+        let bookmarks = JSON.parse(localStorage.getItem('news_bookmarks')) || [];
+
+        // তারিখ আপডেট করা (বাংলা ফরম্যাটে)
+        function updateDate() {
+            const today = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('current-date').innerText = today.toLocaleDateString('bn-IN', options);
+        }
+
+        // অথেনটিকেশন UI স্টেট ম্যানেজমেন্ট
+        function updateAuthUI() {
+            const container = document.getElementById('auth-buttons');
+            if (currentUser) {
+                container.innerHTML = `
+                    <button onclick="openProfileModal()" class="flex items-center gap-2 px-3 py-1.5 rounded-full border border-green-500 bg-green-500/10 text-green-600 dark:text-green-400 font-bold text-xs hover:bg-green-500 hover:text-white transition-all">
+                        <i class="fa-solid fa-user-shield"></i>
+                        <span>${currentUser.name}</span>
+                    </button>
+                `;
+            } else {
+                container.innerHTML = `
+                    <button onclick="openAuthModal('login')" class="flex items-center gap-1.5 px-4 py-2 rounded-full bg-primary-600 hover:bg-primary-700 text-white font-bold text-xs transition-colors shadow">
+                        <i class="fa-solid fa-lock"></i>
+                        <span>লগইন করুন</span>
+                    </button>
+                `;
+            }
+        }
+
+        // লগইন ও সাইন-আপ মোডাল খোলা
+        function openAuthModal(mode, showWarning = false) {
+            if (showWarning) {
+                document.getElementById('auth-warning').classList.remove('hidden');
+            } else {
+                document.getElementById('auth-warning').classList.add('hidden');
+            }
+            toggleAuthMode(mode);
+            toggleModal('auth-modal', true);
+        }
+
+        // লগইন ও সাইন-আপ ফরম বদলানো
+        function toggleAuthMode(mode) {
+            const title = document.getElementById('auth-modal-title');
+            const loginForm = document.getElementById('login-form');
+            const signupForm = document.getElementById('signup-form');
+
+            if (mode === 'login') {
+                title.innerHTML = '<i class="fa-solid fa-user-shield"></i> সদস্য লগইন';
+                loginForm.classList.remove('hidden');
+                signupForm.classList.add('hidden');
+            } else {
+                title.innerHTML = '<i class="fa-solid fa-user-plus"></i> নতুন রিপোর্টার অ্যাকাউন্ট';
+                loginForm.classList.add('hidden');
+                signupForm.classList.remove('hidden');
+            }
+        }
+
+        // সাইন-আপ প্রসেস (নিরাপদভাবে লোকাল স্টোরেজে সংরক্ষণ)
+        function handleSignup(event) {
+            event.preventDefault();
+            const name = document.getElementById('signup-name').value;
+            const email = document.getElementById('signup-email').value;
+            const phone = document.getElementById('signup-phone').value;
+            const password = document.getElementById('signup-password').value;
+
+            // ইমেইল ইতিমধ্যে রেজিস্টার্ড কিনা পরীক্ষা করা
+            const userExists = users.some(u => u.email === email);
+            if (userExists) {
+                showToast("এই ইমেইল দিয়ে ইতিমধ্যেই একটি অ্যাকাউন্ট রয়েছে!", true);
+                return;
+            }
+
+            const newUser = { name, email, phone, password };
+            users.push(newUser);
+            localStorage.setItem('registered_users', JSON.stringify(users));
+
+            // নতুন ব্যবহারকারীকে স্বয়ংক্রিয় লগইন করান
+            currentUser = newUser;
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+
+            toggleModal('auth-modal', false);
+            updateAuthUI();
+            showToast("আপনার রিপোর্টার অ্যাকাউন্ট সফলভাবে তৈরি ও সুরক্ষিত হয়েছে!");
+            
+            // ফর্ম রিসেট
+            document.getElementById('signup-name').value = '';
+            document.getElementById('signup-email').value = '';
+            document.getElementById('signup-phone').value = '';
+            document.getElementById('signup-password').value = '';
+        }
+
+        // লগইন প্রসেস
+        function handleLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+
+            const user = users.find(u => u.email === email && u.password === password);
+
+            if (user) {
+                currentUser = user;
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                toggleModal('auth-modal', false);
+                updateAuthUI();
+                showToast("সাফল্যের সাথে লগইন হয়েছে। আপনার সেশন এখন নিরাপদ।");
+                
+                // ফর্ম রিসেট
+                document.getElementById('login-email').value = '';
+                document.getElementById('login-password').value = '';
+            } else {
+                showToast("ভুল ইমেইল অথবা পাসওয়ার্ড দিয়েছেন!", true);
+            }
+        }
+
+        // প্রোফাইল দেখতে চাওয়া
+        function openProfileModal() {
+            if (!currentUser) return;
+            document.getElementById('profile-name').textContent = currentUser.name;
+            document.getElementById('profile-email').textContent = currentUser.email;
+            document.getElementById('profile-phone').textContent = `+91 ${currentUser.phone}`;
+            toggleModal('profile-modal', true);
+        }
+
+        // লগআউট প্রসেস
+        function handleLogout() {
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            toggleModal('profile-modal', false);
+            updateAuthUI();
+            showToast("আপনার সেশনটি নিরাপদে বন্ধ (Log Out) করা হয়েছে।");
+        }
+
+        // সংবাদ লেখার আগের অথেনটিকেশন চেক
+        function checkAuthAndOpenWriter() {
+            if (currentUser) {
+                toggleModal('writer-modal', true);
+            } else {
+                openAuthModal('login', true);
+            }
+        }
+
+        // নিউজ পোর্টাল রেন্ডারিং ফাংশন
+        function renderPortal() {
+            // ১. বুকমার্ক কাউন্ট আপডেট
+            document.getElementById('bookmark-count').innerText = bookmarks.length;
+
+            // ২. ফিল্টারড নিউজ
+            let filtered = activeCategory === 'all' 
+                ? articles 
+                : articles.filter(a => a.category === activeCategory);
+
+            // ৩. হিরো সেকশন বা ফিচার্ড আর্টিকেলের রেন্ডারিং
+            const heroContainer = document.getElementById('hero-section');
+            const featured = filtered.find(a => a.isFeatured) || filtered[0];
+
+            if (featured && activeCategory === 'all') {
+                heroContainer.style.display = 'block';
+                heroContainer.innerHTML = `
+                    <div class="relative overflow-hidden rounded-3xl bg-white dark:bg-gray-900 shadow-sm border border-gray-100 dark:border-gray-800 transition-colors duration-300">
+                        <div class="grid grid-cols-1 lg:grid-cols-2">
+                            <div class="relative h-64 lg:h-96">
+                                <img src="${featured.image}" alt="${featured.title}" class="w-full h-full object-cover">
+                                <span class="absolute top-4 left-4 bg-primary-600 text-white text-xs px-3 py-1.5 rounded-full font-semibold uppercase">${getCategoryName(featured.category)}</span>
+                            </div>
+                            <div class="p-8 flex flex-col justify-between">
+                                <div>
+                                    <span class="text-xs text-gray-500 dark:text-gray-400 font-medium block mb-2"><i class="fa-solid fa-calendar mr-1"></i> ${featured.date} • ${featured.author}</span>
+                                    <h2 class="text-2xl md:text-3xl font-extrabold text-gray-900 dark:text-white leading-tight mb-4 hover:text-primary-600 transition-colors cursor-pointer" onclick="openArticle(${featured.id})">
+                                        ${featured.title}
+                                    </h2>
+                                    <p class="text-gray-600 dark:text-gray-300 text-sm md:text-base leading-relaxed mb-6">
+                                        ${featured.excerpt}
+                                    </p>
+                                </div>
+                                <div class="flex items-center justify-between border-t border-gray-100 dark:border-gray-800 pt-4">
+                                    <div class="flex items-center gap-4 text-xs text-gray-500 dark:text-gray-400">
+                                        <span><i class="fa-solid fa-eye"></i> ${featured.views} বার পঠিত</span>
+                                        <span><i class="fa-solid fa-heart text-red-500"></i> ${featured.likes}</span>
+                                    </div>
+                                    <button onclick="openArticle(${featured.id})" class="px-5 py-2.5 bg-primary-600 hover:bg-primary-700 text-white text-xs font-bold rounded-xl flex items-center gap-1.5 transition-colors">
+                                        বিস্তারিত পড়ুন <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                heroContainer.style.display = 'none';
+            }
+
+            // ৪. সাধারণ নিউজ রেন্ডারিং
+            const container = document.getElementById('news-container');
+            container.innerHTML = '';
+
+            let displayList = filtered;
+            if (featured && activeCategory === 'all') {
+                displayList = filtered.filter(a => a.id !== featured.id);
+            }
+
+            if (displayList.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-2 text-center py-12">
+                        <i class="fa-solid fa-folder-open text-gray-400 text-4xl mb-3"></i>
+                        <p class="text-gray-500">এই বিভাগে বর্তমানে কোনো খবর পাওয়া যায়নি।</p>
+                    </div>
+                `;
+            } else {
+                if (currentView === 'grid') {
+                    container.className = "grid grid-cols-1 md:grid-cols-2 gap-6 transition-all duration-300";
+                    displayList.forEach(news => {
+                        container.innerHTML += `
+                            <article class="bg-white dark:bg-gray-900 rounded-2xl overflow-hidden shadow-sm hover:shadow-md border border-gray-100 dark:border-gray-800 transition-all flex flex-col justify-between">
+                                <div>
+                                    <div class="relative h-48 overflow-hidden">
+                                        <img src="${news.image}" alt="${news.title}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                                        <span class="absolute top-3 left-3 bg-gray-900/80 text-white text-[10px] px-2.5 py-1 rounded-full font-semibold uppercase backdrop-blur-sm">${getCategoryName(news.category)}</span>
+                                        <button onclick="toggleBookmark(${news.id})" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 dark:bg-gray-800/90 flex items-center justify-center text-gray-600 dark:text-gray-300 hover:text-primary-600 transition-colors shadow">
+                                            <i class="${isBookmarked(news.id) ? 'fa-solid' : 'fa-regular'} fa-bookmark"></i>
+                                        </button>
+                                    </div>
+                                    <div class="p-5">
+                                        <div class="flex items-center gap-2 text-xs text-gray-400 mb-2">
+                                            <span>${news.date}</span>
+                                            <span>•</span>
+                                            <span>${news.author}</span>
+                                        </div>
+                                        <h4 class="font-extrabold text-lg text-gray-900 dark:text-white leading-snug mb-2 hover:text-primary-600 cursor-pointer transition-colors" onclick="openArticle(${news.id})">
+                                            ${news.title}
+                                        </h4>
+                                        <p class="text-gray-600 dark:text-gray-400 text-xs leading-relaxed line-clamp-3">
+                                            ${news.excerpt}
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="px-5 pb-5 pt-3 border-t border-gray-50 dark:border-gray-800 flex items-center justify-between">
+                                    <span class="text-xs text-gray-400"><i class="fa-solid fa-eye"></i> ${news.views}</span>
+                                    <button onclick="openArticle(${news.id})" class="text-xs font-bold text-primary-600 hover:text-primary-700 flex items-center gap-1 transition-colors">
+                                        পড়ুন <i class="fa-solid fa-chevron-right text-[8px]"></i>
+                                    </button>
+                                </div>
+                            </article>
+                        `;
+                    });
+                } else {
+                    container.className = "space-y-4 transition-all duration-300";
+                    displayList.forEach(news => {
+                        container.innerHTML += `
+                            <article class="bg-white dark:bg-gray-900 rounded-2xl overflow-hidden p-4 shadow-sm hover:shadow-md border border-gray-100 dark:border-gray-800 transition-all flex flex-col sm:flex-row gap-4 items-center justify-between">
+                                <div class="flex flex-col sm:flex-row gap-4 items-start sm:items-center flex-grow">
+                                    <img src="${news.image}" alt="${news.title}" class="w-full sm:w-28 h-20 object-cover rounded-xl shrink-0">
+                                    <div>
+                                        <span class="text-[10px] text-primary-600 dark:text-primary-400 font-bold uppercase tracking-wider">${getCategoryName(news.category)}</span>
+                                        <h4 class="font-bold text-base text-gray-900 dark:text-white hover:text-primary-600 cursor-pointer transition-colors" onclick="openArticle(${news.id})">
+                                            ${news.title}
+                                        </h4>
+                                        <p class="text-xs text-gray-500 dark:text-gray-400 line-clamp-1 mt-1">${news.excerpt}</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-end border-t sm:border-t-0 pt-2 sm:pt-0 border-gray-50 dark:border-gray-800">
+                                    <span class="text-xs text-gray-400 whitespace-nowrap"><i class="fa-solid fa-eye"></i> ${news.views}</span>
+                                    <div class="flex gap-2">
+                                        <button onclick="toggleBookmark(${news.id})" class="w-8 h-8 rounded-full border dark:border-gray-700 flex items-center justify-center text-gray-500 hover:text-primary-600">
+                                            <i class="${isBookmarked(news.id) ? 'fa-solid' : 'fa-regular'} fa-bookmark"></i>
+                                        </button>
+                                        <button onclick="openArticle(${news.id})" class="px-3 py-1.5 bg-primary-600 hover:bg-primary-700 text-white rounded-lg text-xs font-semibold">পড়ুন</button>
+                                    </div>
+                                </div>
+                            </article>
+                        `;
+                    });
+                }
+            }
+
+            // ৫. জনপ্রিয় খবরের সাইডবার আপডেট
+            renderPopularSidebar();
+        }
+
+        // ক্যাটাগরির বাংলা নাম
+        function getCategoryName(cat) {
+            const names = {
+                all: "সব খবর",
+                national: "জাতীয়",
+                state: "রাজ্য/পশ্চিমবঙ্গ",
+                sports: "খেলাধুলা",
+                tech: "প্রযুক্তি",
+                entertainment: "বিনোদন",
+                business: "ব্যবসা-বাণিজ্য"
+            };
+            return names[cat] || cat;
+        }
+
+        // ক্যাটাগরি ফিল্টার
+        function filterCategory(cat) {
+            activeCategory = cat;
+            
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.textContent === getCategoryName(cat)) {
+                    btn.className = "cat-btn active bg-primary-600 text-white px-4 py-1.5 rounded-full font-medium transition-all duration-200";
+                } else {
+                    btn.className = "cat-btn text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 px-4 py-1.5 rounded-full font-medium transition-all duration-200";
+                }
+            });
+
+            document.querySelectorAll('.cat-btn-mobile').forEach(btn => {
+                if (btn.textContent === getCategoryName(cat) || (cat==='all' && btn.textContent==='সব খবর') || (cat==='state' && btn.textContent==='রাজ্য')) {
+                    btn.className = "cat-btn-mobile active text-center py-2 bg-primary-600 text-white rounded-lg text-sm font-medium";
+                } else {
+                    btn.className = "cat-btn-mobile text-center py-2 bg-gray-100 dark:bg-gray-800 rounded-lg text-sm font-medium";
+                }
+            });
+
+            const titleEl = document.getElementById('category-title');
+            if (cat === 'all') {
+                titleEl.textContent = 'সর্বশেষ খবর সমূহ';
+            } else {
+                titleEl.textContent = `${getCategoryName(cat)} বিভাগের খবর`;
+            }
+
+            renderPortal();
+        }
+
+        // ডেক্সটপ সার্চ
+        function searchNews() {
+            const term = document.getElementById('search-input').value.toLowerCase();
+            const container = document.getElementById('news-container');
+            
+            if (term.trim() === '') {
+                renderPortal();
+                return;
+            }
+
+            const results = articles.filter(a => a.title.toLowerCase().includes(term) || a.content.toLowerCase().includes(term));
+            
+            document.getElementById('hero-section').style.display = 'none';
+            document.getElementById('category-title').textContent = `অনুসন্ধানের ফলাফল: "${term}"`;
+
+            container.innerHTML = '';
+            if (results.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-2 text-center py-12">
+                        <i class="fa-solid fa-magnifying-glass text-gray-400 text-4xl mb-3"></i>
+                        <p class="text-gray-500">দুঃখিত, আপনার খোঁজা খবরটি পাওয়া যায়নি।</p>
+                    </div>
+                `;
+            } else {
+                results.forEach(news => {
+                    container.innerHTML += `
+                        <article class="bg-white dark:bg-gray-900 rounded-2xl overflow-hidden shadow-sm border border-gray-100 dark:border-gray-800 transition-all flex flex-col justify-between">
+                            <div>
+                                <div class="relative h-48 overflow-hidden">
+                                    <img src="${news.image}" class="w-full h-full object-cover">
+                                    <span class="absolute top-3 left-3 bg-gray-900/80 text-white text-[10px] px-2.5 py-1 rounded-full font-semibold uppercase">${getCategoryName(news.category)}</span>
+                                </div>
+                                <div class="p-5">
+                                    <h4 class="font-bold text-lg leading-snug mb-2 hover:text-primary-600 cursor-pointer" onclick="openArticle(${news.id})">${news.title}</h4>
+                                    <p class="text-xs text-gray-500 line-clamp-3">${news.excerpt}</p>
+                                </div>
+                            </div>
+                            <div class="px-5 pb-5 pt-3 border-t border-gray-50 dark:border-gray-800 flex items-center justify-between">
+                                <span class="text-xs text-gray-400"><i class="fa-solid fa-eye"></i> ${news.views}</span>
+                                <button onclick="openArticle(${news.id})" class="text-xs font-bold text-primary-600">পড়ুন <i class="fa-solid fa-chevron-right text-[8px]"></i></button>
+                            </div>
+                        </article>
+                    `;
+                });
+            }
+        }
+
+        // মোবাইল সার্চ
+        function searchNewsMobile() {
+            const term = document.getElementById('search-input-mobile').value.toLowerCase();
+            document.getElementById('search-input').value = term;
+            searchNews();
+        }
+
+        // ভিউ মোড নির্বাচন
+        function setView(view) {
+            currentView = view;
+            const gridBtn = document.getElementById('btn-view-grid');
+            const listBtn = document.getElementById('btn-view-list');
+
+            if (view === 'grid') {
+                gridBtn.className = "p-1.5 rounded bg-gray-200 dark:bg-gray-800 text-primary-600";
+                listBtn.className = "p-1.5 rounded hover:bg-gray-200 dark:hover:bg-gray-800 text-gray-500";
+            } else {
+                listBtn.className = "p-1.5 rounded bg-gray-200 dark:bg-gray-800 text-primary-600";
+                gridBtn.className = "p-1.5 rounded hover:bg-gray-200 dark:hover:bg-gray-800 text-gray-500";
+            }
+            renderPortal();
+        }
+
+        // সাইডবারে জনপ্রিয় খবরের রেন্ডারিং
+        function renderPopularSidebar() {
+            const sidebarContainer = document.getElementById('popular-news-list');
+            sidebarContainer.innerHTML = '';
+
+            const sorted = [...articles].sort((a, b) => b.views - a.views).slice(0, 4);
+            
+            sorted.forEach((news, idx) => {
+                sidebarContainer.innerHTML += `
+                    <div class="flex gap-3 items-center group cursor-pointer" onclick="openArticle(${news.id})">
+                        <span class="text-2xl font-black text-gray-200 dark:text-gray-800 w-6 text-center group-hover:text-primary-500 transition-colors">0${idx+1}</span>
+                        <div class="flex-grow">
+                            <span class="text-[9px] text-primary-600 dark:text-primary-400 font-bold uppercase">${getCategoryName(news.category)}</span>
+                            <h5 class="text-sm font-semibold text-gray-900 dark:text-gray-100 group-hover:text-primary-600 transition-colors line-clamp-2 leading-tight">${news.title}</h5>
+                            <span class="text-[10px] text-gray-400"><i class="fa-solid fa-eye"></i> ${news.views}</span>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // বুকমার্ক হ্যান্ডলিং
+        function toggleBookmark(id) {
+            const idx = bookmarks.indexOf(id);
+            if (idx === -1) {
+                bookmarks.push(id);
+                showToast("নিউজটি সফলভাবে বুকমার্ক করা হয়েছে!");
+            } else {
+                bookmarks.splice(idx, 1);
+                showToast("বুকমার্ক থেকে নিউজটি বাদ দেওয়া হয়েছে।");
+            }
+            localStorage.setItem('news_bookmarks', JSON.stringify(bookmarks));
+            renderPortal();
+            if (document.getElementById('bookmark-drawer').classList.contains('translate-x-0')) {
+                renderBookmarkDrawer();
+            }
+        }
+
+        function isBookmarked(id) {
+            return bookmarks.includes(id);
+        }
+
+        // বুকমার্ক ড্রয়ার ওপেন/ক্লোজ
+        function toggleBookmarksTab() {
+            const drawer = document.getElementById('bookmark-drawer');
+            if (drawer.classList.contains('translate-x-full')) {
+                drawer.classList.remove('translate-x-full');
+                drawer.classList.add('translate-x-0');
+                renderBookmarkDrawer();
+            } else {
+                drawer.classList.remove('translate-x-0');
+                drawer.classList.add('translate-x-full');
+            }
+        }
+
+        // বুকমার্ক করা খবরগুলো ড্রয়ারে সাজানো
+        function renderBookmarkDrawer() {
+            const container = document.getElementById('bookmark-items-container');
+            container.innerHTML = '';
+
+            const bookmarkedArticles = articles.filter(a => bookmarks.includes(a.id));
+
+            if (bookmarkedArticles.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 text-gray-400">
+                        <i class="fa-regular fa-bookmark text-3xl mb-2"></i>
+                        <p class="text-sm">কোনো বুকমার্ক করা খবর নেই</p>
+                    </div>
+                `;
+                return;
+            }
+
+            bookmarkedArticles.forEach(news => {
+                container.innerHTML += `
+                    <div class="flex gap-3 items-center border-b border-gray-100 dark:border-gray-800 pb-3 justify-between">
+                        <div class="flex gap-3 items-center cursor-pointer flex-grow" onclick="openArticle(${news.id}); toggleBookmarksTab()">
+                            <img src="${news.image}" class="w-12 h-12 object-cover rounded-lg shrink-0">
+                            <div>
+                                <h5 class="text-xs font-bold text-gray-900 dark:text-white line-clamp-2 leading-tight">${news.title}</h5>
+                                <span class="text-[9px] text-gray-400">${news.date}</span>
+                            </div>
+                        </div>
+                        <button onclick="toggleBookmark(${news.id})" class="text-gray-400 hover:text-red-500 p-1"><i class="fa-solid fa-trash-can text-sm"></i></button>
+                    </div>
+                `;
+            });
+        }
+
+        // মোডাল ভিউ নিয়ন্ত্রণ
+        function toggleModal(modalId, isShow) {
+            const modal = document.getElementById(modalId);
+            if (isShow) {
+                modal.classList.remove('hidden');
+                setTimeout(() => {
+                    const content = modal.querySelector('div');
+                    content.classList.remove('scale-95', 'opacity-0');
+                    content.classList.add('scale-100', 'opacity-100');
+                }, 10);
+            } else {
+                const content = modal.querySelector('div');
+                content.classList.remove('scale-100', 'opacity-100');
+                content.classList.add('scale-95', 'opacity-0');
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                }, 300);
+            }
+        }
+
+        // খবর বড় মোডে বিস্তারিত পড়া (রিডার মোডাল)
+        function openArticle(id) {
+            const news = articles.find(a => a.id === id);
+            if (!news) return;
+
+            news.views += 1;
+            renderPortal();
+
+            const modal = document.getElementById('reader-modal');
+            const content = document.getElementById('reader-content');
+
+            content.innerHTML = `
+                <div class="relative h-64 sm:h-80 w-full overflow-hidden">
+                    <img src="${news.image}" alt="${news.title}" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex items-end p-6">
+                        <div>
+                            <span class="bg-primary-600 text-white text-[10px] px-3 py-1 rounded-full font-bold uppercase">${getCategoryName(news.category)}</span>
+                            <h3 class="text-xl sm:text-2xl font-extrabold text-white mt-2 leading-tight">${news.title}</h3>
+                        </div>
+                    </div>
+                    <button onclick="closeReaderModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/60 text-white flex items-center justify-center hover:bg-black transition-colors">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+                <div class="p-6 sm:p-8">
+                    <div class="flex items-center justify-between border-b border-gray-100 dark:border-gray-800 pb-4 mb-6">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-primary-100 dark:bg-gray-800 flex items-center justify-center text-primary-600 dark:text-primary-400 font-bold">
+                                ${news.author[0]}
+                            </div>
+                            <div>
+                                <h5 class="text-sm font-bold">${news.author}</h5>
+                                <span class="text-xs text-gray-400">${news.date}</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="likeArticle(${news.id})" class="p-2 border rounded-full hover:bg-red-50 dark:border-gray-700 hover:text-red-500 transition-colors flex items-center gap-1.5 text-xs font-semibold">
+                                <i class="fa-regular fa-heart"></i> <span id="modal-likes-count">${news.likes}</span>
+                            </button>
+                            <button onclick="toggleBookmark(${news.id}); updateModalBookmarkIcon(${news.id})" class="p-2 border rounded-full hover:bg-gray-50 dark:border-gray-700 hover:text-primary-600 transition-colors text-xs">
+                                <i id="modal-bookmark-icon" class="${isBookmarked(news.id) ? 'fa-solid' : 'fa-regular'} fa-bookmark"></i>
+                            </button>
+                            <button onclick="copyArticleLink(${news.id})" class="p-2 border rounded-full hover:bg-gray-50 dark:border-gray-700 hover:text-primary-600 transition-colors text-xs" title="খবর লিংক কপি করুন">
+                                <i class="fa-solid fa-share-nodes"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="text-gray-700 dark:text-gray-300 text-sm sm:text-base leading-relaxed space-y-4 whitespace-pre-line mb-8">
+                        ${news.content}
+                    </div>
+
+                    <!-- কমেন্ট সেকশন -->
+                    <div class="border-t border-gray-100 dark:border-gray-800 pt-6">
+                        <h4 class="font-bold text-lg mb-4 flex items-center gap-2">
+                            <span>পাঠক প্রতিক্রিয়া</span>
+                            <span class="text-xs bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded text-gray-500">${news.comments.length}</span>
+                        </h4>
+                        <div class="space-y-4 mb-6" id="modal-comments-list">
+                            ${news.comments.length === 0 ? '<p class="text-sm text-gray-400">এখনো কোনো মন্তব্য নেই। প্রথম মন্তব্যটি আপনার করুন!</p>' : ''}
+                            ${news.comments.map(c => `
+                                <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-xl">
+                                    <h5 class="text-xs font-bold mb-1 flex items-center gap-1"><i class="fa-solid fa-user-circle text-gray-400"></i> ${c.name}</h5>
+                                    <p class="text-sm text-gray-600 dark:text-gray-300">${c.text}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <form onsubmit="postComment(event, ${news.id})" class="flex gap-2">
+                            <input type="text" id="comment-author-input" required placeholder="আপনার নাম" class="w-1/3 px-3 py-2 text-sm border rounded-lg bg-gray-50 dark:bg-gray-800 dark:border-gray-700 focus:outline-none">
+                            <input type="text" id="comment-text-input" required placeholder="আপনার মূল্যবান মন্তব্য লিখুন..." class="flex-grow px-3 py-2 text-sm border rounded-lg bg-gray-50 dark:bg-gray-800 dark:border-gray-700 focus:outline-none">
+                            <button type="submit" class="px-4 py-2 bg-primary-600 hover:bg-primary-700 text-white rounded-lg text-sm font-semibold transition-colors">পাঠান</button>
+                        </form>
+                    </div>
+                </div>
+            `;
+
+            toggleModal('reader-modal', true);
+        }
+
+        function closeReaderModal() {
+            toggleModal('reader-modal', false);
+        }
+
+        // লাইক বাটন অ্যাকশন
+        function likeArticle(id) {
+            const news = articles.find(a => a.id === id);
+            if (news) {
+                news.likes += 1;
+                document.getElementById('modal-likes-count').innerText = news.likes;
+                renderPortal();
+                showToast("নিউজটিতে লাইক দিয়েছেন!");
+            }
+        }
+
+        // মোডালের ভেতর বুকমার্ক বাটনের ইনস্ট্যান্ট আইকন পরিবর্তন
+        function updateModalBookmarkIcon(id) {
+            const icon = document.getElementById('modal-bookmark-icon');
+            if (isBookmarked(id)) {
+                icon.className = 'fa-solid fa-bookmark';
+            } else {
+                icon.className = 'fa-regular fa-bookmark';
+            }
+        }
+
+        // সংবাদ লিংক কপি
+        function copyArticleLink(id) {
+            const dummy = document.createElement('input');
+            dummy.value = `${window.location.origin}/article/${id}`;
+            document.body.appendChild(dummy);
+            dummy.select();
+            document.execCommand('copy');
+            document.body.removeChild(dummy);
+            showToast("শেয়ার করার জন্য লিংক ক্লিপবোর্ডে কপি হয়েছে!");
+        }
+
+        // কমেন্ট পাঠানো
+        function postComment(event, articleId) {
+            event.preventDefault();
+            const author = document.getElementById('comment-author-input').value;
+            const text = document.getElementById('comment-text-input').value;
+            const news = articles.find(a => a.id === articleId);
+
+            if (news && author.trim() && text.trim()) {
+                news.comments.push({ name: author, text: text });
+                
+                const list = document.getElementById('modal-comments-list');
+                if (news.comments.length === 1) {
+                    list.innerHTML = '';
+                }
+                list.innerHTML += `
+                    <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-xl">
+                        <h5 class="text-xs font-bold mb-1 flex items-center gap-1"><i class="fa-solid fa-user-circle text-gray-400"></i> ${author}</h5>
+                        <p class="text-sm text-gray-600 dark:text-gray-300">${text}</p>
+                    </div>
+                `;
+
+                document.getElementById('comment-author-input').value = '';
+                document.getElementById('comment-text-input').value = '';
+                showToast("আপনার মন্তব্য যুক্ত হয়েছে!");
+                renderPortal();
+            }
+        }
+
+        // কাস্টম নোটিফিকেশন টোস্ট প্রদর্শন
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('toast');
+            const toastIcon = document.getElementById('toast-icon');
+            
+            document.getElementById('toast-message').textContent = message;
+            
+            if (isError) {
+                toast.classList.add('bg-red-600');
+                toast.classList.remove('bg-gray-900');
+                toastIcon.className = "fa-solid fa-circle-exclamation text-white text-lg";
+            } else {
+                toast.classList.add('bg-gray-900');
+                toast.classList.remove('bg-red-600');
+                toastIcon.className = "fa-solid fa-circle-check text-green-500 text-lg";
+            }
+            
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 4000);
+        }
+
+        // নতুন খবর যুক্ত করা (সংবাদ জমা দেওয়া - শুধুমাত্র সুরক্ষতি রিপোর্টাররা পারেন)
+        function submitNews(event) {
+            event.preventDefault();
+            if (!currentUser) {
+                showToast("সুরক্ষা ত্রুটি: প্রথমে লগইন করুন!", true);
+                return;
+            }
+
+            const title = document.getElementById('news-title-input').value;
+            const category = document.getElementById('news-cat-input').value;
+            const customImg = document.getElementById('news-img-input').value;
+            const content = document.getElementById('news-content-input').value;
+
+            const defaultImages = {
+                national: "https://images.unsplash.com/photo-1595152772835-219674b2a8a6?q=80&w=600&auto=format&fit=crop",
+                state: "https://images.unsplash.com/photo-1595152772835-219674b2a8a6?q=80&w=600&auto=format&fit=crop",
+                sports: "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?q=80&w=600&auto=format&fit=crop",
+                tech: "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=600&auto=format&fit=crop",
+                entertainment: "https://images.unsplash.com/photo-1514306191717-452ec28c7814?q=80&w=600&auto=format&fit=crop",
+                business: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=600&auto=format&fit=crop"
+            };
+
+            const image = customImg ? customImg : defaultImages[category];
+
+            const today = new Date();
+            const dateStr = today.toLocaleDateString('bn-IN', { year: 'numeric', month: 'long', day: 'numeric' });
+
+            const newArticle = {
+                id: articles.length + 1,
+                title: title,
+                excerpt: content.substring(0, 150) + "...",
+                content: content,
+                category: category,
+                image: image,
+                date: dateStr,
+                author: currentUser.name, // লগইন করা ইউজারের নাম স্বয়ংক্রিয়ভাবে লেখক হিসেবে চলে যাবে
+                views: 1,
+                likes: 0,
+                comments: [],
+                isFeatured: false
+            };
+
+            articles.unshift(newArticle);
+
+            toggleModal('writer-modal', false);
+            document.getElementById('news-title-input').value = '';
+            document.getElementById('news-img-input').value = '';
+            document.getElementById('news-content-input').value = '';
+
+            showToast("খবরটি সফলভাবে রিভিউ করে আপনার নামে প্রকাশ করা হয়েছে!");
+            renderPortal();
+        }
+
+        // মতামত পোল বা জরিপ ভোট
+        function votePoll(choice) {
+            let yes = 78;
+            let no = 17;
+            let neutral = 5;
+
+            if (choice === 'yes') {
+                yes += 1;
+            } else if (choice === 'no') {
+                no += 1;
+            } else {
+                neutral += 1;
+            }
+
+            const total = yes + no + neutral;
+            document.getElementById('poll-yes-percent').textContent = `${Math.round((yes / total) * 100)}%`;
+            document.getElementById('poll-no-percent').textContent = `${Math.round((no / total) * 100)}%`;
+            document.getElementById('poll-neutral-percent').textContent = `${Math.round((neutral / total) * 100)}%`;
+
+            showToast("মতামত দেওয়ার জন্য আপনাকে ধন্যবাদ!");
+        }
+
+        // নিউজলেটার সাবস্ক্রিপশন
+        function subscribeNewsletter(event) {
+            event.preventDefault();
+            document.getElementById('newsletter-email').value = '';
+            showToast("আমাদের নিউজলেটারে সফলভাবে যুক্ত হয়েছেন!");
+        }
+
+        // ডার্ক এবং লাইট থিম পরিবর্তন
+        function toggleTheme() {
+            const html = document.documentElement;
+            const themeIcon = document.getElementById('theme-icon');
+            if (html.classList.contains('light')) {
+                html.classList.remove('light');
+                html.classList.add('dark');
+                themeIcon.className = "fa-solid fa-sun text-lg text-yellow-400";
+            } else {
+                html.classList.remove('dark');
+                html.classList.add('light');
+                themeIcon.className = "fa-solid fa-moon text-lg";
+            }
+        }
+
+        // মোবাইল মেনু টগল
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // প্রথমবার পেজ লোড হবার কাজ সমূহ
+        window.onload = function() {
+            updateDate();
+            updateAuthUI();
+            renderPortal();
+        };
+    </script>
+</body>
+</html>
+
+```
